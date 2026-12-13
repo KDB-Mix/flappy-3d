@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody3D
 @onready var bird: Node3D = $bird
 
