@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://chfgrbyi50uqu"]
+
+[ext_resource type="Script" uid="uid://dgknkryq8wfyd" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="PackedScene" uid="uid://dhqwmye1sgtt7" path="res://Models/bird.glb" id="1_v0iea"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uk87k"]
+radius = 0.79012936
+
+[node name="Player" type="CharacterBody3D" unique_id=1750273540]
+script = ExtResource("1_cvnsp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1150258359]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -2.454497e-10, 0.0055403113)
+shape = SubResource("SphereShape3D_uk87k")
+
+[node name="bird" parent="." unique_id=1344212411 instance=ExtResource("1_v0iea")]

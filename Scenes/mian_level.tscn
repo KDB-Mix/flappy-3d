@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dq30ytohhjgl2"]
+
+[ext_resource type="PackedScene" uid="uid://chfgrbyi50uqu" path="res://Scenes/player.tscn" id="1_uk87k"]
+[ext_resource type="Texture2D" uid="uid://c1oqvt3usosvk" path="res://Models/sky.jpg" id="2_kyhdv"]
+[ext_resource type="PackedScene" uid="uid://d0tcasxat5no1" path="res://Models/pillar.glb" id="3_ratx5"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_kyhdv"]
+panorama = ExtResource("2_kyhdv")
+
+[sub_resource type="Sky" id="Sky_uk87k"]
+sky_material = SubResource("PanoramaSkyMaterial_kyhdv")
+
+[sub_resource type="Environment" id="Environment_ratx5"]
+background_mode = 2
+sky = SubResource("Sky_uk87k")
+ambient_light_source = 3
+ambient_light_color = Color(0.8300314, 0.7673231, 0.66179544, 1)
+ambient_light_sky_contribution = 0.8
+ambient_light_energy = 1.35
+glow_enabled = true
+glow_intensity = 0.46
+glow_bloom = 0.11
+fog_enabled = true
+fog_light_energy = 0.52
+fog_sun_scatter = 0.24
+fog_sky_affect = 0.15
+fog_height = -368.64
+fog_height_density = 1.28
+
+[node name="Mian level" type="Node3D" unique_id=996114524]
+
+[node name="Player" parent="." unique_id=1750273540 instance=ExtResource("1_uk87k")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1247935703]
+transform = Transform3D(0.86602587, 0.11884306, -0.48567018, 0, 0.9713419, 0.23768651, 0.4999992, -0.20584266, 0.84120727, -3.9412208, 2.7437668, 2.3690643)
+fov = 90.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2088607303]
+transform = Transform3D(0.90767956, 0.27377257, 0.31806675, -0.40466285, 0.77179813, 0.49048513, -0.11120195, -0.57391316, 0.8113309, 2.84459, 2.6523216, 6.9874697)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=403898696]
+environment = SubResource("Environment_ratx5")
+
+[node name="pillar" parent="." unique_id=1388534361 instance=ExtResource("3_ratx5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.469498)

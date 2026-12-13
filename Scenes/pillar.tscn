@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c3d17r0rhym3f"]
+
+[ext_resource type="PackedScene" uid="uid://d0tcasxat5no1" path="res://Models/pillar.glb" id="1_iiqsp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_affyb"]
+size = Vector3(3.3242188, 24.91278, 2.3144531)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7id7u"]
+size = Vector3(5.6376953, 7.3459473, 0.38378906)
+
+[node name="Pillar" type="StaticBody3D" unique_id=1753740591]
+
+[node name="pillar" parent="." unique_id=1388534361 instance=ExtResource("1_iiqsp")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1057325670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.232252, 0)
+shape = SubResource("BoxShape3D_affyb")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1481039261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -15.232, 0)
+shape = SubResource("BoxShape3D_affyb")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1860130758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4655771)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=691732202]
+shape = SubResource("BoxShape3D_7id7u")
