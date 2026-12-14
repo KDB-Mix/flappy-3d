@@ -1,3 +1,4 @@
+class_name SFXManager
 extends Node3D
 
 @onready var jump: AudioStreamPlayer3D = $Jump

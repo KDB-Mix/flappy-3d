@@ -71,6 +71,12 @@ size = Vector3(48, 32, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_affyb"]
 size = Vector3(1, 26, 33)
 
+[sub_resource type="Gradient" id="Gradient_w82nq"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ratx5"]
+gradient = SubResource("Gradient_w82nq")
+
 [node name="Mian level" type="Node3D" unique_id=996114524]
 script = ExtResource("1_jhomp")
 
@@ -162,53 +168,63 @@ mesh = SubResource("BoxMesh_tckc7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 5)
 mesh = SubResource("BoxMesh_affyb")
 
-[node name="Neon tube" parent="." unique_id=1985873372 instance=ExtResource("4_jhomp")]
+[node name="Neon Tubes" type="Node" parent="." unique_id=664184746]
+
+[node name="Neon tube" parent="Neon Tubes" unique_id=1985873372 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, -4)
 
-[node name="Neon tube2" parent="." unique_id=1309633402 instance=ExtResource("4_jhomp")]
+[node name="Neon tube2" parent="Neon Tubes" unique_id=1309633402 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, -4)
 
-[node name="Neon tube3" parent="." unique_id=533371043 instance=ExtResource("4_jhomp")]
+[node name="Neon tube3" parent="Neon Tubes" unique_id=533371043 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, 5)
 
-[node name="Neon tube4" parent="." unique_id=1214681564 instance=ExtResource("4_jhomp")]
+[node name="Neon tube4" parent="Neon Tubes" unique_id=1214681564 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, 5)
 
-[node name="Neon tube5" parent="." unique_id=1472927515 instance=ExtResource("4_jhomp")]
+[node name="Neon tube5" parent="Neon Tubes" unique_id=1472927515 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, 12.47493)
 
-[node name="Neon tube6" parent="." unique_id=984459183 instance=ExtResource("4_jhomp")]
+[node name="Neon tube6" parent="Neon Tubes" unique_id=984459183 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, 12.47493)
 
-[node name="Neon tube7" parent="." unique_id=1196092883 instance=ExtResource("4_jhomp")]
+[node name="Neon tube7" parent="Neon Tubes" unique_id=1196092883 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, 21.47493)
 
-[node name="Neon tube8" parent="." unique_id=1683377130 instance=ExtResource("4_jhomp")]
+[node name="Neon tube8" parent="Neon Tubes" unique_id=1683377130 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, 21.47493)
 
-[node name="Neon tube9" parent="." unique_id=1734877387 instance=ExtResource("4_jhomp")]
+[node name="Neon tube9" parent="Neon Tubes" unique_id=1734877387 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, 12.47493)
 
-[node name="Neon tube10" parent="." unique_id=467021346 instance=ExtResource("4_jhomp")]
+[node name="Neon tube10" parent="Neon Tubes" unique_id=467021346 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, 12.47493)
 
-[node name="Neon tube11" parent="." unique_id=1845207701 instance=ExtResource("4_jhomp")]
+[node name="Neon tube11" parent="Neon Tubes" unique_id=1845207701 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, 21.47493)
 
-[node name="Neon tube12" parent="." unique_id=1123095610 instance=ExtResource("4_jhomp")]
+[node name="Neon tube12" parent="Neon Tubes" unique_id=1123095610 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, 21.47493)
 
-[node name="Neon tube13" parent="." unique_id=1358014292 instance=ExtResource("4_jhomp")]
+[node name="Neon tube13" parent="Neon Tubes" unique_id=1358014292 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, -3.2579021)
 
-[node name="Neon tube14" parent="." unique_id=1888333586 instance=ExtResource("4_jhomp")]
+[node name="Neon tube14" parent="Neon Tubes" unique_id=1888333586 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, -3.2579021)
 
-[node name="Neon tube15" parent="." unique_id=682400550 instance=ExtResource("4_jhomp")]
+[node name="Neon tube15" parent="Neon Tubes" unique_id=682400550 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, 5.742098)
 
-[node name="Neon tube16" parent="." unique_id=747646790 instance=ExtResource("4_jhomp")]
+[node name="Neon tube16" parent="Neon Tubes" unique_id=747646790 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, 5.742098)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=668521262]
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer" unique_id=130516691]
+position = Vector2(-2501, -2085)
+scale = Vector2(100.53126, 74.39063)
+texture_normal = SubResource("GradientTexture2D_ratx5")
+action = "jump"
 
 [connection signal="timeout" from="pillar spawner timer" to="." method="_on_pillar_spawner_timer_timeout"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

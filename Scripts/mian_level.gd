@@ -38,7 +38,7 @@ func lost():
 	if is_new_score:
 		SfxManager.new_score.play()
 	else:
-		SfxManager.lost.play()
+		SfxManager.lost.play(.33)
 	GlobalValues.score = 0
 	GlobalValues.isPlaying = false
 	get_tree().reload_current_scene()

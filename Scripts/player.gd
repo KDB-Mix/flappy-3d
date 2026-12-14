@@ -18,6 +18,7 @@ func _process(delta: float) -> void:
 
 		if Input.is_action_just_pressed("jump"):
 			velocity.y = JUMP_VELOCITY
+			SfxManager.jump.play(.06)
 	else:
 		if Input.is_action_just_pressed("jump"):
 			GlobalValues.isPlaying = true
