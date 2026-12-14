@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dv0qfs3ll746r"]
+
+[ext_resource type="Script" uid="uid://p611x7tyskvo" path="res://Scripts/sfx_manager.gd" id="1_qhui8"]
+
+[node name="SFX manager" type="Node3D" unique_id=1117191525]
+script = ExtResource("1_qhui8")
+
+[node name="Jump" type="AudioStreamPlayer3D" parent="." unique_id=881975057]
+
+[node name="New score" type="AudioStreamPlayer3D" parent="." unique_id=928003155]
+
+[node name="Lost" type="AudioStreamPlayer3D" parent="." unique_id=2084255633]

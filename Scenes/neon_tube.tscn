@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bbw44nhwcwx44"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p0nv0"]
+emission_enabled = true
+emission = Color(0.54155487, 0.5798684, 0.054629765, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ratx5"]
+material = SubResource("StandardMaterial3D_p0nv0")
+top_radius = 0.09326172
+bottom_radius = 0.09326172
+height = 3.2216797
+
+[node name="Neon tube" type="Node3D" unique_id=1985873372]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=84695617]
+transform = Transform3D(-4.3711392e-08, 1.0000001, 0, -1.0000001, -4.3711392e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ratx5")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=284878777]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.09745169, 0)
+light_color = Color(0.92200917, 0.92086273, 0.454938, 1)
+light_energy = 4.538
+area_range = 30.0
+area_attenuation = 1.577
+area_size = Vector2(3.2550135, 0.24933048)

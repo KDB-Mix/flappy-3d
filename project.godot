@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 GlobalValues="*uid://va2r55emathe"
+SaveManager="*uid://c8t74bvxu8hpf"
+SfxManager="*uid://dv0qfs3ll746r"
 
 [display]
 

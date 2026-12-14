@@ -2,34 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bpuhp6ypppt10" path="res://Scripts/mian_level.gd" id="1_jhomp"]
 [ext_resource type="PackedScene" uid="uid://chfgrbyi50uqu" path="res://Scenes/player.tscn" id="1_uk87k"]
-[ext_resource type="Texture2D" uid="uid://c1oqvt3usosvk" path="res://Models/sky.jpg" id="2_kyhdv"]
-
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_kyhdv"]
-panorama = ExtResource("2_kyhdv")
-
-[sub_resource type="Sky" id="Sky_uk87k"]
-sky_material = SubResource("PanoramaSkyMaterial_kyhdv")
-
-[sub_resource type="Environment" id="Environment_ratx5"]
-background_mode = 2
-sky = SubResource("Sky_uk87k")
-ambient_light_source = 3
-ambient_light_color = Color(0.8300314, 0.7673231, 0.66179544, 1)
-ambient_light_sky_contribution = 0.8
-ambient_light_energy = 1.35
-glow_enabled = true
-glow_intensity = 0.46
-glow_bloom = 0.11
-fog_aerial_perspective = 1.0
-adjustment_contrast = 1.05
+[ext_resource type="PackedScene" uid="uid://bbw44nhwcwx44" path="res://Scenes/neon_tube.tscn" id="4_jhomp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tckc7"]
+albedo_color = Color(0.5294118, 0.5294118, 0.5294118, 1)
 distance_fade_mode = 1
 distance_fade_min_distance = 200.0
 distance_fade_max_distance = 100.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_ratx5"]
 material = SubResource("StandardMaterial3D_tckc7")
+flip_faces = true
+size = Vector3(49, 1, 50)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4drgt"]
 albedo_color = Color(0.52906674, 0.5290667, 0.5290667, 1)
@@ -40,15 +24,52 @@ distance_fade_max_distance = 100.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_jhomp"]
 material = SubResource("StandardMaterial3D_4drgt")
-size = Vector3(71.02637, 22.748047, 1)
+size = Vector3(71.026, 22, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jhomp"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_w82nq"]
+material = SubResource("StandardMaterial3D_jhomp")
+size = Vector2(0.3, 0.3)
+
+[sub_resource type="Gradient" id="Gradient_ratx5"]
+offsets = PackedFloat32Array(0, 0.8095238, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_jhomp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="Curve" id="Curve_w82nq"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="BoxMesh" id="BoxMesh_w82nq"]
-size = Vector3(1, 23.228516, 26.29718)
+size = Vector3(1, 23.228516, 33)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3d6f7"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 3.17
+
+[sub_resource type="BoxMesh" id="BoxMesh_4drgt"]
+material = SubResource("StandardMaterial3D_3d6f7")
+size = Vector3(10, 24, 2)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_affyb"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7id7u"]
 plane = Plane(0, -1, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ratx5"]
+albedo_color = Color(0.5294118, 0.5294118, 0.5294118, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tckc7"]
+material = SubResource("StandardMaterial3D_ratx5")
+size = Vector3(48, 32, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_affyb"]
+size = Vector3(1, 26, 33)
 
 [node name="Mian level" type="Node3D" unique_id=996114524]
 script = ExtResource("1_jhomp")
@@ -60,23 +81,16 @@ transform = Transform3D(0.8929789, -0.021594634, -0.4495802, 0, 0.99884844, -0.0
 fov = 90.0
 far = 400.0
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2088607303]
-transform = Transform3D(0.90767956, 0.27377257, 0.31806675, -0.40466285, 0.77179813, 0.49048513, -0.11120195, -0.57391316, 0.8113309, 2.84459, 2.6523216, 6.9874697)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=403898696]
-environment = SubResource("Environment_ratx5")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1380186711]
-transform = Transform3D(-1402.5256, 0, 0, 0, 1, 0, 0, 0, 1454.535, 0, -10.493078, 0)
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -10.49308, 14)
 mesh = SubResource("BoxMesh_ratx5")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1825798960]
-transform = Transform3D(-1402.5256, 0, 0, 0, 1, 0, 0, 0, 1454.535, 0, 10.493, 0)
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 10.493, 0)
 mesh = SubResource("BoxMesh_ratx5")
 
 [node name="pillar spawner timer" type="Timer" parent="." unique_id=424143731]
 wait_time = 2.0
-autostart = true
 
 [node name="Pillars" type="Node" parent="." unique_id=130497548]
 
@@ -85,14 +99,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24141693, -0.14181948, -10
 mesh = SubResource("BoxMesh_jhomp")
 
 [node name="Score" type="Label3D" parent="MeshInstance3D3" unique_id=1127941934]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9945984, 3.9830186, 1.1942558)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.995, 3.983, 0.5010004)
 pixel_size = 0.03
 text = "0
 "
 font_size = 64
 
+[node name="CPUParticles3D" type="CPUParticles3D" parent="MeshInstance3D3/Score" unique_id=1312080870]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+emitting = false
+amount = 20
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+lifetime_randomness = 0.2
+mesh = SubResource("QuadMesh_w82nq")
+particle_flag_rotate_y = true
+direction = Vector3(1, 1, 0)
+spread = 90.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+damping_min = 1.0
+damping_max = 1.0
+color_ramp = SubResource("Gradient_ratx5")
+color_initial_ramp = SubResource("Gradient_jhomp")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_w82nq")
+
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=996113076]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.812572, -0.14181948, 2.4834633)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.812572, -0.14181948, 5.834873)
 mesh = SubResource("BoxMesh_w82nq")
 
 [node name="Pillars factory" type="Label3D" parent="MeshInstance3D4" unique_id=1652151729]
@@ -101,6 +139,10 @@ pixel_size = 0.03
 text = "Pillars
 factory"
 font_size = 64
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1235434939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+mesh = SubResource("BoxMesh_4drgt")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=990095926]
 
@@ -111,6 +153,62 @@ shape = SubResource("WorldBoundaryShape3D_affyb")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=2008629412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.4, 0)
 shape = SubResource("WorldBoundaryShape3D_7id7u")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=850298289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 21)
+mesh = SubResource("BoxMesh_tckc7")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=918218528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 5)
+mesh = SubResource("BoxMesh_affyb")
+
+[node name="Neon tube" parent="." unique_id=1985873372 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, -4)
+
+[node name="Neon tube2" parent="." unique_id=1309633402 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, -4)
+
+[node name="Neon tube3" parent="." unique_id=533371043 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, 5)
+
+[node name="Neon tube4" parent="." unique_id=1214681564 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, 5)
+
+[node name="Neon tube5" parent="." unique_id=1472927515 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, 12.47493)
+
+[node name="Neon tube6" parent="." unique_id=984459183 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, 12.47493)
+
+[node name="Neon tube7" parent="." unique_id=1196092883 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, 21.47493)
+
+[node name="Neon tube8" parent="." unique_id=1683377130 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, 21.47493)
+
+[node name="Neon tube9" parent="." unique_id=1734877387 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, 12.47493)
+
+[node name="Neon tube10" parent="." unique_id=467021346 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, 12.47493)
+
+[node name="Neon tube11" parent="." unique_id=1845207701 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, 21.47493)
+
+[node name="Neon tube12" parent="." unique_id=1123095610 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, 21.47493)
+
+[node name="Neon tube13" parent="." unique_id=1358014292 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, -3.2579021)
+
+[node name="Neon tube14" parent="." unique_id=1888333586 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, -3.2579021)
+
+[node name="Neon tube15" parent="." unique_id=682400550 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, 5.742098)
+
+[node name="Neon tube16" parent="." unique_id=747646790 instance=ExtResource("4_jhomp")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, 5.742098)
 
 [connection signal="timeout" from="pillar spawner timer" to="." method="_on_pillar_spawner_timer_timeout"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
