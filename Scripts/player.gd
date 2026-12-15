@@ -5,7 +5,6 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 8.0
 
-
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor() and GlobalValues.isPlaying:
@@ -13,8 +12,8 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	if GlobalValues.isPlaying:
-		bird.rotation.x = deg_to_rad(velocity.y)*4
-		bird.rotation.x = clamp(bird.rotation.x, -PI/3, PI/3)
+		bird.rotation.x = deg_to_rad(velocity.y)*6
+		bird.rotation.x = clamp(bird.rotation.x, -PI/6, PI/3)
 
 		if Input.is_action_just_pressed("jump"):
 			velocity.y = JUMP_VELOCITY

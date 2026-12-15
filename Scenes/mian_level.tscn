@@ -2,17 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bpuhp6ypppt10" path="res://Scripts/mian_level.gd" id="1_jhomp"]
 [ext_resource type="PackedScene" uid="uid://chfgrbyi50uqu" path="res://Scenes/player.tscn" id="1_uk87k"]
+[ext_resource type="Texture2D" uid="uid://bj8odr0y8rhmr" path="res://Models/pillar.png" id="3_jhomp"]
 [ext_resource type="PackedScene" uid="uid://bbw44nhwcwx44" path="res://Scenes/neon_tube.tscn" id="4_jhomp"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tckc7"]
-albedo_color = Color(0.5294118, 0.5294118, 0.5294118, 1)
-distance_fade_mode = 1
-distance_fade_min_distance = 200.0
-distance_fade_max_distance = 100.0
-
 [sub_resource type="BoxMesh" id="BoxMesh_ratx5"]
-material = SubResource("StandardMaterial3D_tckc7")
-flip_faces = true
 size = Vector3(49, 1, 50)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4drgt"]
@@ -26,23 +19,42 @@ distance_fade_max_distance = 100.0
 material = SubResource("StandardMaterial3D_4drgt")
 size = Vector3(71.026, 22, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jhomp"]
+[sub_resource type="Animation" id="Animation_jhomp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pillars 2d:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-22, 0, 0)]
+}
 
-[sub_resource type="QuadMesh" id="QuadMesh_w82nq"]
-material = SubResource("StandardMaterial3D_jhomp")
-size = Vector2(0.3, 0.3)
+[sub_resource type="Animation" id="Animation_w82nq"]
+resource_name = "main"
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pillars 2d:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-22, 0, 0), Vector3(0, 0, 0)]
+}
 
-[sub_resource type="Gradient" id="Gradient_ratx5"]
-offsets = PackedFloat32Array(0, 0.8095238, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="Gradient" id="Gradient_jhomp"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="Curve" id="Curve_w82nq"]
-_limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4drgt"]
+_data = {
+&"RESET": SubResource("Animation_jhomp"),
+&"main": SubResource("Animation_w82nq")
+}
 
 [sub_resource type="BoxMesh" id="BoxMesh_w82nq"]
 size = Vector3(1, 23.228516, 33)
@@ -66,7 +78,7 @@ albedo_color = Color(0.5294118, 0.5294118, 0.5294118, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_tckc7"]
 material = SubResource("StandardMaterial3D_ratx5")
-size = Vector3(48, 32, 1)
+size = Vector3(48, 36, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_affyb"]
 size = Vector3(1, 26, 33)
@@ -83,7 +95,7 @@ script = ExtResource("1_jhomp")
 [node name="Player" parent="." unique_id=1750273540 instance=ExtResource("1_uk87k")]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1247935703]
-transform = Transform3D(0.8929789, -0.021594634, -0.4495802, 0, 0.99884844, -0.047977574, 0.4500985, 0.04284296, 0.8919506, -8.8214855, 0.5532914, 4.2087736)
+transform = Transform3D(0.8929789, -0.021594634, -0.4495802, 0, 0.99884844, -0.047977574, 0.4500985, 0.04284296, 0.8919506, -8.821411, 0.5532913, 4.2088013)
 fov = 90.0
 far = 400.0
 
@@ -111,29 +123,21 @@ text = "0
 "
 font_size = 64
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="MeshInstance3D3/Score" unique_id=1312080870]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
-emitting = false
-amount = 20
-lifetime = 5.0
-one_shot = true
-explosiveness = 1.0
-randomness = 1.0
-lifetime_randomness = 0.2
-mesh = SubResource("QuadMesh_w82nq")
-particle_flag_rotate_y = true
-direction = Vector3(1, 1, 0)
-spread = 90.0
-gravity = Vector3(0, -4, 0)
-initial_velocity_min = 3.0
-initial_velocity_max = 5.0
-damping_min = 1.0
-damping_max = 1.0
-color_ramp = SubResource("Gradient_ratx5")
-color_initial_ramp = SubResource("Gradient_jhomp")
-hue_variation_min = -1.0
-hue_variation_max = 1.0
-hue_variation_curve = SubResource("Curve_w82nq")
+[node name="Animation to fill space" type="Node3D" parent="MeshInstance3D3" unique_id=1553898014]
+
+[node name="pillars 2d" type="Node3D" parent="MeshInstance3D3/Animation to fill space" unique_id=658239782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="MeshInstance3D3/Animation to fill space/pillars 2d" unique_id=413040756]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 3, 0.5010004)
+texture = ExtResource("3_jhomp")
+
+[node name="Sprite3D2" type="Sprite3D" parent="MeshInstance3D3/Animation to fill space/pillars 2d" unique_id=1711039894]
+transform = Transform3D(-3, 4.5298742e-07, 0, -4.5298742e-07, -3, 0, 0, 0, 3, 0, -3, 0.5010004)
+texture = ExtResource("3_jhomp")
+
+[node name="pillar animation" type="AnimationPlayer" parent="MeshInstance3D3/Animation to fill space" unique_id=188341659]
+libraries/ = SubResource("AnimationLibrary_4drgt")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=996113076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.812572, -0.14181948, 5.834873)
@@ -161,7 +165,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.4, 0)
 shape = SubResource("WorldBoundaryShape3D_7id7u")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=850298289]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 21)
 mesh = SubResource("BoxMesh_tckc7")
 
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=918218528]
@@ -179,44 +183,38 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4
 [node name="Neon tube3" parent="Neon Tubes" unique_id=533371043 instance=ExtResource("4_jhomp")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, 5)
 
-[node name="Neon tube4" parent="Neon Tubes" unique_id=1214681564 instance=ExtResource("4_jhomp")]
+[node name="Neon tube4" type="Node3D" parent="Neon Tubes" unique_id=1214681564]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, 5)
 
-[node name="Neon tube5" parent="Neon Tubes" unique_id=1472927515 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, 12.47493)
+[node name="AreaLight3D" type="AreaLight3D" parent="Neon Tubes/Neon tube4" unique_id=284878777]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.09745169, 0)
+light_color = Color(0.92200917, 0.92086273, 0.454938, 1)
+light_energy = 4.538
+area_range = 30.0
+area_attenuation = 1.577
+area_size = Vector2(3.2550135, 0.24933048)
 
-[node name="Neon tube6" parent="Neon Tubes" unique_id=984459183 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, 12.47493)
-
-[node name="Neon tube7" parent="Neon Tubes" unique_id=1196092883 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.892787, 9.865499, 21.47493)
-
-[node name="Neon tube8" parent="Neon Tubes" unique_id=1683377130 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.4499874, 9.865499, 21.47493)
-
-[node name="Neon tube9" parent="Neon Tubes" unique_id=1734877387 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, 12.47493)
-
-[node name="Neon tube10" parent="Neon Tubes" unique_id=467021346 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, 12.47493)
-
-[node name="Neon tube11" parent="Neon Tubes" unique_id=1845207701 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, 21.47493)
-
-[node name="Neon tube12" parent="Neon Tubes" unique_id=1123095610 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, 21.47493)
-
-[node name="Neon tube13" parent="Neon Tubes" unique_id=1358014292 instance=ExtResource("4_jhomp")]
+[node name="Neon tube13" type="Node3D" parent="Neon Tubes" unique_id=1358014292]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, -3.2579021)
 
-[node name="Neon tube14" parent="Neon Tubes" unique_id=1888333586 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, -3.2579021)
+[node name="AreaLight3D" type="AreaLight3D" parent="Neon Tubes/Neon tube13" unique_id=1216615783]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.09745169, 0)
+light_color = Color(0.92200917, 0.92086273, 0.454938, 1)
+light_energy = 4.538
+area_range = 30.0
+area_attenuation = 1.577
+area_size = Vector2(3.2550135, 0.24933048)
 
-[node name="Neon tube15" parent="Neon Tubes" unique_id=682400550 instance=ExtResource("4_jhomp")]
+[node name="Neon tube15" type="Node3D" parent="Neon Tubes" unique_id=682400550]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.911705, 9.865499, 5.742098)
 
-[node name="Neon tube16" parent="Neon Tubes" unique_id=747646790 instance=ExtResource("4_jhomp")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.254475, 9.865499, 5.742098)
+[node name="AreaLight3D" type="AreaLight3D" parent="Neon Tubes/Neon tube15" unique_id=1397032332]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.09745169, 0)
+light_color = Color(0.92200917, 0.92086273, 0.454938, 1)
+light_energy = 4.538
+area_range = 30.0
+area_attenuation = 1.577
+area_size = Vector2(3.2550135, 0.24933048)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=668521262]
 
