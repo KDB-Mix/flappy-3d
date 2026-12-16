@@ -10,3 +10,5 @@ Challenge your friends who will get the highest score
 
 ___
 To edit it, just download it as a zip or with git clone, import the project.godot file to Godot, and have fun
+
+To build it, just go to export window from Godot from project tab, click the preset you want, make sure to edit the export path to the path you want, you can add your own, then click export
