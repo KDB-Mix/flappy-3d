@@ -6,5 +6,7 @@ Jump, die, repeat
 
 Challenge your friends who will get the highest score
 
+<img width="1920" height="1080" alt="sghffdfgds" src="https://github.com/user-attachments/assets/085186b3-c516-46b0-8be9-1f2aea46df8a" />
+
 ___
 To edit it, just download it as a zip or with git clone, import the project.godot file to Godot, and have fun
