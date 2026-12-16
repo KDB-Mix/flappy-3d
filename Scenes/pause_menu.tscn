@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://qswyl80nnuh8"]
+
+[ext_resource type="Texture2D" uid="uid://lm6gxr02hw2g" path="res://Models/Start Button.png" id="1_k0w1u"]
+[ext_resource type="Texture2D" uid="uid://ba2lb7avcuodj" path="res://Models/Restart Button.png" id="2_1och7"]
+
+[node name="Pause menu" type="CanvasLayer" unique_id=870744047]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2096609313]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.34117648)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=85222184]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -128.0
+offset_right = 256.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=703069497]
+layout_mode = 2
+
+[node name="Resume" type="TextureButton" parent="MarginContainer/HBoxContainer" unique_id=1076706254]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture_normal = ExtResource("1_k0w1u")
+
+[node name="Restart" type="TextureButton" parent="MarginContainer/HBoxContainer" unique_id=918045510]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture_normal = ExtResource("2_1och7")

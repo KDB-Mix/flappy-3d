@@ -9,7 +9,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	global_position.z += SPEED*delta
+	if GlobalValues.gameState == GlobalValues.GameState.playing:
+		global_position.z += SPEED*delta
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player: GlobalValues.score += 1

@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://chfgrbyi50uqu" path="res://Scenes/player.tscn" id="1_uk87k"]
 [ext_resource type="Texture2D" uid="uid://bj8odr0y8rhmr" path="res://Models/pillar.png" id="3_jhomp"]
 [ext_resource type="PackedScene" uid="uid://bbw44nhwcwx44" path="res://Scenes/neon_tube.tscn" id="4_jhomp"]
+[ext_resource type="Texture2D" uid="uid://lm6gxr02hw2g" path="res://Models/Start Button.png" id="5_w82nq"]
+[ext_resource type="Texture2D" uid="uid://ba2lb7avcuodj" path="res://Models/Restart Button.png" id="6_4drgt"]
+[ext_resource type="Script" uid="uid://d2mf3771o11pe" path="res://Scripts/pause_menu.gd" id="6_tckc7"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ratx5"]
 size = Vector3(49, 1, 50)
@@ -88,6 +91,24 @@ colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ratx5"]
 gradient = SubResource("Gradient_w82nq")
+
+[sub_resource type="InputEventKey" id="InputEventKey_w82nq"]
+device = -1
+keycode = 4194309
+
+[sub_resource type="InputEventKey" id="InputEventKey_4drgt"]
+device = -1
+keycode = 32
+unicode = 32
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_jydwy"]
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_tckc7"]
+button_index = 6
+pressed = true
+
+[sub_resource type="Shortcut" id="Shortcut_w82nq"]
+events = [SubResource("InputEventKey_w82nq"), SubResource("InputEventKey_4drgt"), SubResource("InputEventJoypadButton_jydwy"), SubResource("InputEventJoypadButton_tckc7")]
 
 [node name="Mian level" type="Node3D" unique_id=996114524]
 script = ExtResource("1_jhomp")
@@ -219,10 +240,80 @@ area_size = Vector2(3.2550135, 0.24933048)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=668521262]
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer" unique_id=130516691]
-position = Vector2(-2501, -2085)
-scale = Vector2(100.53126, 74.39063)
 texture_normal = SubResource("GradientTexture2D_ratx5")
 action = "jump"
 
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1279089412]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Start menu" type="CanvasLayer" parent="." unique_id=1856076723]
+
+[node name="Start" type="TextureButton" parent="Start menu" unique_id=819047471]
+texture_filter = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+shortcut = SubResource("Shortcut_w82nq")
+texture_normal = ExtResource("5_w82nq")
+
+[node name="Pause menu" type="CanvasLayer" parent="." unique_id=870744047]
+process_mode = 3
+visible = false
+script = ExtResource("6_tckc7")
+
+[node name="ColorRect" type="ColorRect" parent="Pause menu" unique_id=2096609313]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.34117648)
+
+[node name="MarginContainer" type="MarginContainer" parent="Pause menu" unique_id=85222184]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -128.0
+offset_right = 256.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Pause menu/MarginContainer" unique_id=703069497]
+layout_mode = 2
+
+[node name="Resume" type="TextureButton" parent="Pause menu/MarginContainer/HBoxContainer" unique_id=1076706254]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture_normal = ExtResource("5_w82nq")
+
+[node name="Restart" type="TextureButton" parent="Pause menu/MarginContainer/HBoxContainer" unique_id=918045510]
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture_normal = ExtResource("6_4drgt")
+
 [connection signal="timeout" from="pillar spawner timer" to="." method="_on_pillar_spawner_timer_timeout"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="resized" from="CanvasLayer/Control" to="." method="_on_control_resized"]
+[connection signal="pressed" from="Start menu/Start" to="." method="_on_start_pressed"]
+[connection signal="button_down" from="Pause menu/MarginContainer/HBoxContainer/Resume" to="Pause menu" method="_on_resume_button_down"]
+[connection signal="button_down" from="Pause menu/MarginContainer/HBoxContainer/Restart" to="Pause menu" method="_on_restart_button_down"]
